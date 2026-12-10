@@ -34,7 +34,7 @@ USER appuser
 
 # One port: requests through the Cloudflare tunnel are recognized by their headers, and only the shared areas answer
 EXPOSE 8080
-VOLUME ["/data", "/secrets"]
+
 
 HEALTHCHECK --interval=60s --timeout=5s --start-period=20s \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/status', timeout=4)" || exit 1
